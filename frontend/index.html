@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NETTO Marken-Discount</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo" aria-label="NETTO">
+          <img src="../frontend/assets/NETTO_logo.svg" alt="NETTO logo" />
+        </div>
+
+        <div>
+          <div class="title">NETTO Marken-Discount</div>
+          <div class="sub">Wettbewerbanalyze</div>
+        </div>
+
+        <div class="devModeWrap">
+          <label class="devModeLabel" for="devModeToggle">
+            <input type="checkbox" id="devModeToggle" class="devModeInput" />
+            <span class="devModeTrack" aria-hidden="true"></span>
+            <span class="devModeText">Dev Mode</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+
+      
+      <aside class="sidebar">
+
+        <h2>1) Dateien hochladen</h2>
+
+        
+        <div id="dropzonePdf" class="drop" tabindex="0" role="button" aria-label="PDF hochladen">
+          <div class="dropRow">
+            <div class="dzLeft">
+              <div class="icon" id="dzIconPdf">📄</div>
+              <div>
+                <div class="dzHead" id="dzHeadPdf">PDF hierher ziehen oder klicken</div>
+                <div class="dzSub" id="dzSubPdf">1 oder mehrere PDFs</div>
+                <div class="fileMeta" id="fileMetaPdf" style="display:none"></div>
+              </div>
+            </div>
+            <button class="btn ghost" id="removeBtnPdf" style="display:none">Entfernen</button>
+          </div>
+          <input id="fileInputPdf" type="file" accept="application/pdf,.pdf" multiple style="display:none" />
+        </div>
+
+        
+        <div id="dropzoneXls" class="drop" tabindex="0" role="button" aria-label="Excel hochladen"
+          style="margin-top:12px;">
+          <div class="dropRow">
+            <div class="dzLeft">
+              <div class="icon" id="dzIconXls">📊</div>
+              <div>
+                <div class="dzHead" id="dzHeadXls">Excel hierher ziehen oder klicken</div>
+                <div class="dzSub" id="dzSubXls">.xlsx / .xls / .csv</div>
+                <div class="fileMeta" id="fileMetaXls" style="display:none"></div>
+              </div>
+            </div>
+            <button class="btn ghost" id="removeBtnXls" style="display:none">Entfernen</button>
+          </div>
+          <input id="fileInputXls" type="file"
+            accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
+            style="display:none" />
+        </div>
+
+        
+        <div id="dropzoneIndd" class="drop" tabindex="0" role="button" aria-label="InDesign hochladen"
+          style="margin-top:12px;">
+          <div class="dropRow">
+            <div class="dzLeft">
+              <div class="icon" id="dzIconIndd">🅸</div>
+              <div>
+                <div class="dzHead" id="dzHeadIndd">InDesign hierher ziehen oder klicken</div>
+                <div class="dzSub" id="dzSubIndd">.indd</div>
+                <div class="fileMeta" id="fileMetaIndd" style="display:none"></div>
+              </div>
+            </div>
+            <button class="btn ghost" id="removeBtnIndd" style="display:none">Entfernen</button>
+          </div>
+          <input id="fileInputIndd" type="file" accept=".indd,application/octet-stream" style="display:none" />
+        </div>
+
+
+        <div class="row">
+          <button class="btn primary" id="analyzeBtn" disabled>Rechtschreibprüfung</button>
+
+          <button class="btn excelBtn" id="excelBtn" disabled>Abgleich Werbeliste</button>
+          <button class="btn plausiBtn" id="plausiBtn" disabled>Plausibilitätschecks</button>
+          <button class="btn ciBtn" id="ciBtn" disabled>Überprüfung der CI-Konformität</button>
+
+          <button class="btn legalBtn" id="legalBtn" disabled>Überprüfung der Rechtskonformität</button>
+          <button class="btn competitionBtn" id="competitionBtn" disabled>Wettbewerbsanalyse</button>
+
+
+          <button class="btn ghost" id="clearBtn" disabled>Ausgabe leeren</button>
+
+        </div>
+      </aside>
+
+
+      
+      <div class="rightCol">
+
+        
+        <section class="panel panel-preview">
+          <h2>2) PDF-Vorschau</h2>
+
+          <div class="pdfToolbar">
+            <button class="btn ghost" id="prevPageBtn" disabled>←</button>
+
+            <div class="pageIndicator">
+              <span id="pageNow">–</span> / <span id="pageTotal">–</span>
+            </div>
+
+            <button class="btn ghost" id="nextPageBtn" disabled>→</button>
+
+            <div class="pdfPickerWrap" id="pdfPickerWrap" style="display:none">
+              <label for="pdfPickerSelect">PDF</label>
+              <select id="pdfPickerSelect" class="pdfPickerSelect" aria-label="PDF fuer Vorschau auswaehlen"></select>
+            </div>
+
+            <div class="pageJump">
+              <input id="pageInput" type="number" min="1" step="1" placeholder="Seite…" disabled />
+              <button class="btn ghost" id="goPageBtn" disabled>Gehe</button>
+            </div>
+          </div>
+
+          <div class="pdfViewport" id="pdfViewport">
+            <div class="pdfPageWrap" id="pdfPageWrap">
+              <canvas id="pdfCanvas"></canvas>
+
+              <div id="hlLayer" class="hlLayer"></div>
+
+              
+              <div id="textLayer" class="textLayer"></div>
+            </div>
+          </div>
+
+          <div class="muted" style="font-size:12px;margin-top:10px">
+            Die Vorschau nutzt auswählbaren Text (Text-Ebene) – erforderlich für spätere Hervorhebungen.
+          </div>
+        </section>
+
+        
+        <section class="panel panel-preview">
+
+          <div class="outputHead">
+            <h2 style="margin:0">3) Ausgabe</h2>
+
+            <div class="export-split-wrap" id="exportSplitWrap">
+              <button class="btn primary export-main-btn" id="exportBtn" disabled>
+                <span id="exportBtnLabel">Rechtschreibprüfung exportieren</span>
+                <span class="export-chevron" id="exportChevron">&#9662;</span>
+              </button>
+              <div class="export-dropdown" id="exportDropdown">
+                <div class="export-option selected" data-value="pdfcheck">Rechtschreibprüfung</div>
+                <div class="export-option" data-value="plausicheck">Plausibilitätschecks</div>
+                <div class="export-option" data-value="infocheck">Abgleich Werbeliste</div>
+                <div class="export-option" data-value="cicheck">CI Konformität</div>
+                <div class="export-option" data-value="rechtskonformitaet">Rechtskonformität</div>
+                <div class="export-option" data-value="merged_pdf_plausi">PDFCheck + Plausi (merged)</div>
+                <div class="export-option" data-value="wettbewerbsanalyse_bericht">Wettbewerbsanalyse Bericht</div>
+              </div>
+            </div>
+          </div>
+
+
+
+          <div id="errorBox" class="alert error" style="display:none">
+            <div class="alertTitle">Fehler</div>
+            <div id="errorText"></div>
+          </div>
+
+          <div id="emptyBox" class="alert" style="margin-top:14px">
+            <div class="alertTitle">Bereit</div>
+            <div class="muted">Lade eine PDF hoch und starte die Analyse.</div>
+          </div>
+
+          <div id="ticketsWrap" style="display:none"></div>
+          <pre id="resultBox" style="display:none"></pre>
+
+
+          
+          <div id="infocheckWrap" style="display:none">
+            
+            <div id="infocheckMenu" class="outputNavGrid"></div>
+
+            
+            <div id="infocheckDetail" style="display:none">
+              <div class="viewHead">
+                <button class="btn ghost backBtn" id="infocheckBackBtn">← Zurück</button>
+                <div class="viewTitle" id="infocheckTitle">Details</div>
+              </div>
+              <div id="infocheckDetailBody"></div>
+            </div>
+          </div>
+
+
+          
+          <aside id="drawer" class="drawer" aria-hidden="true">
+            <div class="drawerHead">
+              <div class="drawerTitle" id="drawerTitle">Details</div>
+              <button class="btn ghost" id="drawerCloseBtn">✕</button>
+            </div>
+            <div class="drawerBody" id="drawerBody"></div>
+          </aside>
+
+          
+          <div id="drawerBackdrop" class="drawerBackdrop" style="display:none"></div>
+        </section>
+
+      </div>
+
+      
+      <div id="pageTabs" style="display:none; margin-top:14px;"></div>
+
+    </div>
+  </main>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/fuzzysort@2.0.4/fuzzysort.js"></script>
+
+
+  <script src="app.js"></script>
+</body>
+
+</html>

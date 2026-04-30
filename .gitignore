@@ -1,0 +1,58 @@
+# secrets
+.env
+.env*
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# local tooling
+.python-version
+
+# macOS
+.DS_Store
+
+# notebooks / junk
+Trash.ipynb
+
+# test data
+Test_Crops/
+Test_PDF/
+Trash/
+
+#for the other app 
+extract_comments.py
+tokencount.py
+
+# runtime artifacts
+db/runs.sqlite3
+db/runs.sqlite3-*
+*.sqlite3
+*.sqlite3-*
+db/storage/
+runs/
+
+
+# IDE / editor
+.vscode/
+.idea/
+
+# test / lint / coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# logs / temp output
+*.log
+tmp/
+temp/
+
+# local exports / generated PDFs
+exports/
+output/
+*_annotated.pdf
+*_export.pdf
